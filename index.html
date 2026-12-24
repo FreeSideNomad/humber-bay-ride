@@ -1,6 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Humber Bay ride: look test</title>
-<style>html,body{background:#4fb0ea;height:100%;margin:0;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style>
+<style>html,body{background:#4fb0ea;height:100%;margin:0;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}dialog{box-sizing:border-box;color:#1d2a33;background:#fff;border:0;border-radius:12px;width:min(400px,100vw - 32px);max-height:calc(100dvh - 32px);padding:24px;font:500 16px/1.5 system-ui}dialog::backdrop{background:#123d5280}h1{margin:0 0 8px;font-size:24px;line-height:1.2}p{margin:0 0 20px}label{cursor:pointer;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:16px;display:flex}input{appearance:none;cursor:pointer;background:#75848d;border-radius:14px;flex:none;width:48px;height:28px;margin:0;transition:background .15s}input:before{content:"";background:#fff;border-radius:50%;width:22px;height:22px;margin:3px;transition:transform .15s;display:block}input:checked{background:#123d52}input:checked:before{transform:translate(20px)}#ok{color:#fff;width:100%;min-height:48px;font:inherit;cursor:pointer;background:#123d52;border:0;border-radius:8px;font-weight:600}#ok:focus-visible,input:focus-visible{outline-offset:2px;outline:3px solid #22a7cf}@media (prefers-reduced-motion:reduce){input,input:before{transition:none}}</style>
 <iframe id="scene" title="Humber Bay ride, 3D scene" allow="autoplay; fullscreen"></iframe>
+<dialog id="welcome" aria-labelledby="title" aria-describedby="about"><form method="dialog">
+<h1 id="title">Humber Bay ride</h1>
+<p id="about">Ride Toronto's waterfront trail over the Humber Bay Arch Bridge. Use the buttons at the top to switch between cartoon and realistic, change the camera, or make it rain.</p>
+<label>Music <input id="tune" type="checkbox" role="switch" checked></label>
+<button id="ok" value="ok" autofocus>OK</button></form></dialog>
 <script>
 // This outer page never reloads, so the music carries on while the scene inside it changes look.
 const scene = document.getElementById('scene'); let audio, state = 'off';
@@ -11,6 +16,10 @@ const play = () => {
 // start() runs on the first click of any scene button; after a mute it does nothing, so muted stays muted.
 window.__music = { get state() { return state }, start() { if (state === 'off') play() },
   toggle() { if (state === 'on' || state === 'loading') { audio.pause(); tell('muted') } else play() } };
-scene.onload = () => { try { history.replaceState(null, '', scene.contentWindow.location.search || location.pathname); scene.contentWindow.focus() } catch {} };
+scene.onload = () => { try { history.replaceState(null, '', scene.contentWindow.location.search || location.pathname); if (!welcome.open) scene.contentWindow.focus() } catch {} };
+// The scene loads behind the welcome box, but the bike waits until it closes. Pressing OK is also what lets the browser play sound.
+const welcome = document.getElementById('welcome'), tune = document.getElementById('tune');
+window.__waiting = true; tune.checked = true; welcome.showModal();
+welcome.onclose = () => { window.__waiting = false; if (!tune.checked) tell('muted'); else if (welcome.returnValue === 'ok') play(); scene.contentWindow.focus() };
 scene.src = 'scene.html' + location.search;
 </script></html>
