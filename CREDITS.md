@@ -12,6 +12,12 @@
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   Files: `pack/mgt.geojson`, trail points in `pack/world.json.gz`.
 
+## Music
+
+"Carefree" by Kevin MacLeod ([incompetech.com](https://incompetech.com)).
+Licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+File: `music/carefree.mp3`. Changed: re-encoded at a lower bitrate.
+
 ## Software
 
 ### three.js
