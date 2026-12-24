@@ -1,7 +1,7 @@
 # Humber Bay ride: look test
 
 A quick browser prototype for choosing an art style for an indoor cycling app set on Toronto's Martin Goodman Trail.
-The same scene can be seen in a cartoon or a realistic look, in sun or rain, from the bike, a drone, or the shore.
+The same scene can be seen in a cartoon or a realistic look, in sun or rain, from behind the bike, in first person, from a follow-me drone, or from the shore.
 
 **Try it:** https://freesidenomad.github.io/humber-bay-ride/
 
