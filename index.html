@@ -5,10 +5,12 @@
 // This outer page never reloads, so the music carries on while the scene inside it changes look.
 const scene = document.getElementById('scene'); let audio, state = 'off';
 const tell = s => { state = s; try { scene.contentWindow.__musicState?.(s) } catch {} };
-window.__music = { get state() { return state }, toggle() {
-  if (state === 'on' || state === 'loading') { audio.pause(); return tell('off') }
+const play = () => {
   if (!audio || audio.error) { audio = new Audio('music/carefree.mp3'); audio.loop = true; audio.volume = .55; audio.onplaying = () => tell('on'); audio.onerror = () => tell('error') }
-  tell('loading'); audio.play().catch(e => { if (e.name !== 'AbortError') tell('error') }) } };
+  tell('loading'); audio.play().catch(e => { if (e.name !== 'AbortError') tell('error') }) };
+// start() runs on the first click of any scene button; after a mute it does nothing, so muted stays muted.
+window.__music = { get state() { return state }, start() { if (state === 'off') play() },
+  toggle() { if (state === 'on' || state === 'loading') { audio.pause(); tell('muted') } else play() } };
 scene.onload = () => { try { history.replaceState(null, '', scene.contentWindow.location.search || location.pathname); scene.contentWindow.focus() } catch {} };
 scene.src = 'scene.html' + location.search;
 </script></html>
